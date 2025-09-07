@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pihenőidő kalkulátor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; padding: 0; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input { margin-top: 5px; padding: 5px; width: 100%; max-width: 300px; }
+        button { margin-top: 15px; padding: 10px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Pihenőidő kalkulátor</h2>
+    <label for="start">Indulás időpontja:</label>
+    <input type="datetime-local" id="start">
+    <label for="comp">Pótlás (órában):</label>
+    <input type="number" id="comp" value="0" min="0">
+    <button onclick="calculate()">Számolás</button>
+    <div id="result"></div>
+
+    <script>
+        function calculate() {
+            let startInput = document.getElementById('start').value;
+            if (!startInput) {
+                document.getElementById('result').innerHTML = "Adj meg egy indulási időpontot!";
+                return;
+            }
+
+            // iPad/Safari kompatibilis dátum feldolgozás
+            let start = new Date(startInput.replace("T", " ") + ":00");
+            if (isNaN(start)) {
+                document.getElementById('result').innerHTML = "Érvénytelen indulási időpont!";
+                return;
+            }
+
+            let comp = parseInt(document.getElementById('comp').value);
+            if (isNaN(comp)) comp = 0;
+
+            // Pihenőidő = 45 + pótlás
+            let totalRest = (45 + comp) * 60 * 60 * 1000;
+            let stopTime = new Date(start.getTime() - totalRest);
+
+            document.getElementById('result').innerHTML =
+                "A pihenőt ekkor kell kezdeni: <br><b>" + stopTime.toLocaleString() + "</b>";
+        }
+    </script>
+</body>
+</html>
